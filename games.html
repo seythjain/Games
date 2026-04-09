@@ -5,10 +5,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href='https://fonts.googleapis.com/css?family=Baloo Da 2' rel='stylesheet'>
-    <title>Document</title>
+    <title>Games!</title>
     <style>
         body::-webkit-scrollbar {
             display: none;
+        }
+        body {
+            margin: 0;
+            background: #525252;
+            height: 100vh;
+            font-family: 'Baloo Da 2';
         }
         #buttons{
             cursor: pointer;
@@ -22,11 +28,13 @@
 
         form input{
             background-image: url(searchIcon.png);
-            background-position: 10px 12px;
-            background-size: 20px 20px;
+            background-position: 10px 10px;
+            background-size: 25px 25px;
             background-repeat: no-repeat;
+            background-color: #292929;
             border: 2px solid darkgoldenrod;
             cursor: pointer;
+            color: white;
             margin-top: 5px;
             transition: .8s;
             position: relative;
@@ -37,10 +45,10 @@
             padding: 12px 20px 12px 40px;
             font-size: 95%;
         }
-/*         
+        
         form input::placeholder{
-            font-size: 85%;
-        } */
+            color: darkgoldenrod;
+        }
 
         form input:hover{ 
             width: 10%;
@@ -92,6 +100,11 @@
         button:hover::before {
             width: 100%;
         }
+        h1{
+            font-size: larger;
+            font-family: 'Baloo Da 2';
+            color: darkgoldenrod;
+        }
     </style>
 </head>
 
@@ -110,8 +123,9 @@
         <button onclick="location.href = 'C:/Users/seyth/OneDrive/Documents/Games/Tag/index.html'"> <h1>Tag</h1>  </button>
         <button onclick="location.href = 'C:/Users/seyth/OneDrive/Documents/Games/snake/index.html';"> <h1>Simple Snake</h1>  </button>
         <button onclick="location.href = 'C:/Users/seyth/OneDrive/Documents/Games/ScienceElementProject/game.html';"> <h1>Hard Snake</h1>  </button>
+        <button onclick="location.href = 'C:/Users/seyth/OneDrive/Documents/Games/ticTacToe/index.html';"> <h1>Tic Tac Toe</h1>  </button>
         <h1>UNFINISHED</h1>
-        <button onclick="location.href = 'C:/Users/seyth/OneDrive/Documents/Games/shooterGame/index.html'">Shooter Game</button>
+        <button onclick="location.href = 'C:/Users/seyth/OneDrive/Documents/Games/shooterGame/index.html';">Shooter Game</button>
         
     </div>
     <div id="val"></div>
