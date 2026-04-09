@@ -1,0 +1,141 @@
+<html>
+    <head>
+        <title>hangman</title>
+        </head>
+    <body>
+        <script>
+
+            var words = [
+            "a",
+            "about",
+            "all",
+            "also",
+            "and",
+            "as",
+            "be",
+            "because",
+            "but",
+            "by",
+            "can",
+            "come",
+            "could",
+            "day",
+            "do",
+            "even",
+            "find",
+            "first",
+            "for",
+            "from",
+            "get",
+            "give",
+            "go",
+            "have",
+            "he",
+            "her",
+            "here",
+            "him",
+            "his",
+            "how",
+            "I",
+            "if",
+            "in",
+            "into",
+            "it",
+            "its",
+            "just",
+            "know",
+            "like",
+            "look",
+            "make",
+            "man",
+            "many",
+            "me",
+            "more",
+            "my",
+            "new",
+            "no",
+            "not",
+            "now",
+            "of",
+            "on",
+            "one",
+            "only",
+            "or",
+            "other",
+            "our",
+            "out",
+            "people",
+            "say",
+            "see",
+            "she",
+            "so",
+            "some",
+            "take",
+            "tell",
+            "than",
+            "that",
+            "the",
+            "their",
+            "them",
+            "then",
+            "there",
+            "these",
+            "they",
+            "thing",
+            "think",
+            "this",
+            "those",
+            "time",
+            "to",
+            "two",
+            "up",
+            "use",
+            "very",
+            "want",
+            "way",
+            "we",
+            "well",
+            "what",
+            "when",
+            "which",
+            "who",
+            "will",
+            "with",
+            "would",
+            "year",
+            "you",
+            "your",
+            "yourself",
+            "zipline",
+            "ziplining"
+            ];
+            var word = words[Math.floor(Math.random() * words.length)];
+            var awnserarray = [];
+            for (var i = 0; i < word.length; i++){
+                awnserarray[i] = "_"
+            };
+            var remainingLetters = word.length;
+            while(remainingLetters > 0){
+            alert(awnserarray.join(" "));
+            var guess = prompt("Guess a letter or, click Cancel to stop playing.");
+            if(guess === null) {
+                break;
+            }
+            else if(guess.length !== 1){
+                alert("Please enter a single letter.");
+            }
+            else{
+                alert("let's see if you got a letter");
+            }
+            for(var j = 0; j < word.length; j++) {
+                if(word[j] === guess) {
+                    awnserarray[j] = guess;
+                    remainingLetters--;
+                    alert(awnserarray.join(" "));
+                }
+            }
+        }
+            </script>
+        </body>
+    </html>
+

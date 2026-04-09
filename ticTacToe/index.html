@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body {
+        overflow: hidden hidden;
+    }
+
+    /* board grid for 3x3 images */
+    .board {
+        display: grid;
+        grid-template-columns: repeat(3, 100px);
+        gap: 12px;
+        justify-content: center;
+        margin-top: 40px;
+        margin-top: 7%;
+    }
+
+    .cell-img {
+        width: 100px;
+        height: 100px;
+        object-fit: cover;
+        background: #f3f3f3;
+        cursor: pointer;
+        border: 1px solid #ddd;
+        display: block;
+    }
+
+    .cell-img.chosen {
+        outline: 3px solid #2b8;
+    }
+
+    h1 {
+        /* font-size: 24px; */
+        font-family: 'Courier New', Courier, monospace;
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    h2 {
+        /* font-size: 24px; */
+        font-family: 'Courier New', Courier, monospace;
+        text-align: center;
+        margin-top: 10px;
+    }
+
+    h3 {
+        /* font-size: 24px; */
+        font-family: 'Courier New', Courier, monospace;
+        text-align: center;
+        margin-top: 5px;
+    }
+
+    .blue-button {
+        background: linear-gradient(145deg, #4da6ff, #1a75ff);
+        color: #ffffff;
+        font-family: 'Press Start 2P', monospace;
+        font-size: 14px;
+        padding: 12px 24px;
+        border: 3px solid #ffffff;
+        border-radius: 10px;
+        cursor: pointer;
+        box-shadow: 0 5px #0052cc;
+        transition: all 0.2s ease;
+    }
+
+    .blue-button:hover {
+        background: linear-gradient(145deg, #1a75ff, #4da6ff);
+        box-shadow: 0 3px #0052cc;
+        transform: translateY(2px);
+    }
+
+    .blue-button:active {
+        box-shadow: 0 0 #0052cc;
+        transform: translateY(5px);
+    }
+
+    .green-button {
+        background: linear-gradient(145deg, #66ff66, #33cc33);
+        color: #ffffff;
+        font-family: 'Press Start 2P', monospace;
+        font-size: 14px;
+        padding: 12px 24px;
+        border: 3px solid #ffffff;
+        border-radius: 10px;
+        cursor: pointer;
+        box-shadow: 0 5px #228822;
+        transition: all 0.2s ease;
+    }
+
+    .green-button:hover {
+        background: linear-gradient(145deg, #33cc33, #66ff66);
+        box-shadow: 0 3px #228822;
+        transform: translateY(2px);
+    }
+
+    .green-button:active {
+        box-shadow: 0 0 #228822;
+        transform: translateY(5px);
+    }
+
+    button {
+        text-align: center;
+        margin-left: 46.5%;
+        margin-top: 10px;
+    }
+</style>
+
+<body>
+    <h1>TIC TAC TOE!</h1>
+    <h2>Score</h2>
+    <h3>P1: </h3>
+    <h3>P2:</h3>
+
+    <!-- 3x3 grid of images; clicking one calls chooseChar -->
+    <div class="board" id="board">
+        <!-- using a 1x1 transparent gif as placeholder src -->
+        <img id="cell-1" class="cell-img" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Cell 1"
+            onclick="chooseChar(this, 1)">
+        <img id="cell-2" class="cell-img" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Cell 2"
+            onclick="chooseChar(this, 2)">
+        <img id="cell-3" class="cell-img" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Cell 3"
+            onclick="chooseChar(this, 3)">
+        <img id="cell-4" class="cell-img" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Cell 4"
+            onclick="chooseChar(this, 4)">
+        <img id="cell-5" class="cell-img" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Cell 5"
+            onclick="chooseChar(this, 5)">
+        <img id="cell-6" class="cell-img" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Cell 6"
+            onclick="chooseChar(this, 6)">
+        <img id="cell-7" class="cell-img" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Cell 7"
+            onclick="chooseChar(this, 7)">
+        <img id="cell-8" class="cell-img" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Cell 8"
+            onclick="chooseChar(this, 8)">
+        <img id="cell-9" class="cell-img" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Cell 9"
+            onclick="chooseChar(this, 9)">
+    </div>
+
+
+    <button style="display: none;" class="green-button" onclick="location.reload()">Play Again?</button>
+    <button class="blue-button"
+        onclick="document.cookie = 'P1=0; path=/'; document.cookie = 'P2=0; path=/'; location.reload()">Reset
+        Score</button>
+    <script>
+        turn = 0; // turn counter (used for player num)
+        grid = grid = [
+            [0, 0, 0],
+            [0, 0, 0],
+            [0, 0, 0]
+        ]; // proper 3x3 grid
+        wins = [0, 0]; // win count (player 1, player 2)
+
+        function init() {
+            // read wins from cookies
+            let cookies = document.cookie.split(';').map(c => c.trim());
+            for (let c of cookies) {
+                let [name, value] = c.split('=');
+                if (name === "P1") wins[0] = parseInt(value);
+                if (name === "P2") wins[1] = parseInt(value);
+            }
+
+            // if cookies don't exist, set them
+            if (!cookies.some(c => c.startsWith("P1"))) document.cookie = "P1=0; path=/";
+            if (!cookies.some(c => c.startsWith("P2"))) document.cookie = "P2=0; path=/";
+
+            document.getElementsByTagName("h3")[0].innerText = "P1: " + wins[0];
+            document.getElementsByTagName("h3")[1].innerText = "P2: " + wins[1];
+        }
+
+        function checkWin() {
+            // Rows
+            for (let i = 0; i < 3; i++) {
+                if (grid[i][0] != 0 && grid[i][0] == grid[i][1] && grid[i][0] == grid[i][2]) {
+                    updateWins(grid[i][0]);
+                    return true;
+                }
+            }
+
+            // Columns
+            for (let i = 0; i < 3; i++) {
+                if (grid[0][i] != 0 && grid[0][i] == grid[1][i] && grid[0][i] == grid[2][i]) {
+                    updateWins(grid[0][i]);
+                    return true;
+                }
+            }
+
+            // Diagonals
+            if (grid[0][0] != 0 && grid[0][0] == grid[1][1] && grid[0][0] == grid[2][2]) {
+                updateWins(grid[0][0]);
+                return true;
+            }
+
+            if (grid[0][2] != 0 && grid[0][2] == grid[1][1] && grid[0][2] == grid[2][0]) {
+                updateWins(grid[0][2]);
+                return true;
+            }
+
+            // Check for tie
+            let full = true;
+            for (let i = 0; i < 3; i++) {
+                for (let j = 0; j < 3; j++) {
+                    if (grid[i][j] == 0) full = false;
+                }
+            }
+            if (full) {
+                document.getElementsByClassName("green-button")[0].style.display = "block";
+                document.getElementsByTagName("h1")[0].innerText = "TIE GAME!";
+                return true;
+            }
+
+            return false;
+        }
+
+
+        // update the element's img to be either X or O *
+        function chooseChar(el, idx) {
+            // if its player 1's turn, set the img src to X
+            // else if player 2's turn, set the img src to O
+            //  then update the girdstate and add one to the turn counter
+            console.log(el);
+            if (turn % 2 == 0) {
+                el.src = "x.jpg";
+                grid[Math.floor((idx - 1) / 3)][(idx - 1) % 3] = 1;
+            } else {
+                el.src = "o.jpg";
+                grid[Math.floor((idx - 1) / 3)][(idx - 1) % 3] = 2;
+            }
+            checkWin();
+            turn++;
+        }
+
+        // call only when someone wins
+        //  add cookies to see who has more wins ***
+        function updateWins(w) {
+            // update the cookies correctly
+            document.cookie = "P1=" + wins[0] + "; path=/";
+            document.cookie = "P2=" + wins[1] + "; path=/";
+
+            // update the score display
+            document.getElementsByTagName("h3")[0].innerText = "P1: " + wins[0];
+            document.getElementsByTagName("h3")[1].innerText = "P2: " + wins[1];
+
+            // show play again button
+            document.getElementsByClassName("green-button")[0].style.display = "block";
+
+            // show winner
+            document.getElementsByTagName("h1")[0].innerText = "WINNER: P" + w;
+            wins[w-1]++; // increment the winner's score for next game
+        }
+
+
+        init();
+
+
+    </script>
+</body>
+
+</html>
